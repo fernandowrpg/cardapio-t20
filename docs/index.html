@@ -33,6 +33,22 @@ h2::before,h2::after{content:"";flex:1;border-top:1px solid var(--line)}
 .src{font-size:13px;color:var(--muted);font-style:italic}
 footer{text-align:center;margin-top:44px;font-size:14px;color:var(--muted);font-style:italic}
 .hide{display:none}
+.item{position:relative;padding:6px 8px 6px 34px;border-radius:3px;cursor:pointer}
+.item:hover{background:#a07a2c1a}
+.item.pinned{background:#8a1c1c14;box-shadow:inset 3px 0 var(--accent)}
+.pin{position:absolute;left:6px;top:6px;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--gold);font-size:12px;line-height:1;cursor:pointer;padding:0}
+.item.pinned .pin{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+#tray{position:fixed;right:16px;bottom:16px;width:min(340px,calc(100vw - 32px));max-height:60vh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);border:2px solid var(--gold);box-shadow:0 8px 30px #000a;z-index:10}
+#tray header{margin:0;display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--line);font-family:Cinzel,serif;color:var(--accent);cursor:pointer}
+#tray header button{font:13px "EB Garamond",serif;background:none;border:1px solid var(--line);color:var(--muted);cursor:pointer;padding:2px 8px}
+#tray ul{list-style:none;margin:0;padding:6px 12px;overflow:auto}
+#tray li{padding:6px 0;border-bottom:1px dotted var(--line);font-size:15px}
+#tray li b{display:flex;justify-content:space-between;gap:8px}
+#tray li b span{font-family:Cinzel,serif;color:var(--gold);font-weight:400}
+#tray li .x{float:right;background:none;border:0;color:var(--accent);cursor:pointer;font-size:16px;margin-left:6px}
+#tray.min ul,#tray.empty{display:none}
+#tray .total{padding:6px 12px;border-top:1px solid var(--line);font-family:Cinzel,serif;font-size:14px;text-align:right}
+#tray.min .total{display:none}
 @media (max-width:700px){.menu{margin:0;padding:32px 16px;outline-offset:-8px}.items{grid-template-columns:1fr}}
 </style>
 </head>
@@ -106,11 +122,32 @@ const MENU=[
 ["Raízes Curativas","—","De pântanos e subterrâneos.","+1d4 em um teste de resistência (aumenta com a distinção)."],
 ["Sal Azul","—","De montanhas e águas; armazena energia mística.","+1 PM temporário (+1 por outro poder da distinção)."]]}
 ];
+const ALL={};MENU.forEach(s=>s.i.forEach(it=>ALL[it[0]]=it));
 const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 document.getElementById("nav").innerHTML=MENU.map(s=>`<a href="#${s.id}">${s.t}</a>`).join("");
-document.getElementById("menu").innerHTML=MENU.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p class="note">${s.n} <span class="src">(${s.src})</span></p><div class="items">${s.i.map(([n,p,d,e,tag])=>`<div class="item"><h3>${esc(n)}${tag?`<span class="tag">${tag}</span>`:""}<span class="dots"></span><span class="price">${p}</span></h3><p><em>${esc(d)}</em> ${esc(e)}</p></div>`).join("")}</div></section>`).join("");
+document.getElementById("menu").innerHTML=MENU.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p class="note">${s.n} <span class="src">(${s.src})</span></p><div class="items">${s.i.map(([n,p,d,e,tag])=>`<div class="item" data-n="${esc(n)}"><button class="pin" title="Fixar na tela" aria-label="Fixar ${esc(n)}">📌</button><h3>${esc(n)}${tag?`<span class="tag">${tag}</span>`:""}<span class="dots"></span><span class="price">${p}</span></h3><p><em>${esc(d)}</em> ${esc(e)}</p></div>`).join("")}</div></section>`).join("");
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
 document.getElementById("q").addEventListener("input",e=>{const q=norm(e.target.value);document.querySelectorAll("section").forEach(sec=>{let any=0;sec.querySelectorAll(".item").forEach(it=>{const m=norm(it.textContent).includes(q);it.classList.toggle("hide",!m);any|=m});sec.classList.toggle("hide",!any)})});
+let pins=[],min=false;
+try{pins=JSON.parse(localStorage.getItem("t20-pins")||"[]").filter(n=>ALL[n]);min=localStorage.getItem("t20-min")==="1"}catch(e){}
+const tray=document.createElement("aside");tray.id="tray";document.body.appendChild(tray);
+const save=()=>{try{localStorage.setItem("t20-pins",JSON.stringify(pins));localStorage.setItem("t20-min",min?"1":"0")}catch(e){}};
+const val=p=>{const m=p.match(/[\d.,]+/);return m?parseFloat(m[0].replace(/\./g,"").replace(",",".")):0};
+function render(){
+  document.querySelectorAll(".item").forEach(it=>it.classList.toggle("pinned",pins.includes(it.dataset.n)));
+  tray.className=(pins.length?"":"empty")+(min?" min":"");
+  const tot=pins.reduce((a,n)=>a+val(ALL[n][1]),0);
+  tray.innerHTML=`<header title="Minimizar/expandir"><span>📌 Fixados (${pins.length}) ${min?"▴":"▾"}</span><button id="clr">Limpar</button></header><ul>${pins.map(n=>{const[,p,,e,tag]=ALL[n];return`<li><button class="x" data-n="${esc(n)}" aria-label="Remover">✕</button><b>${esc(n)}<span>${p}</span></b>${tag?`<span class="tag">${tag}</span> `:""}${esc(e)}</li>`}).join("")}</ul><div class="total">Total: T$ ${tot.toLocaleString("pt-BR",{maximumFractionDigits:2})}</div>`;
+  save();
+}
+const toggle=n=>{pins=pins.includes(n)?pins.filter(x=>x!==n):[...pins,n];render()};
+document.getElementById("menu").addEventListener("click",e=>{const it=e.target.closest(".item");if(it)toggle(it.dataset.n)});
+tray.addEventListener("click",e=>{
+  if(e.target.id==="clr"){pins=[];render();return}
+  const x=e.target.closest(".x");if(x){toggle(x.dataset.n);return}
+  if(e.target.closest("header")){min=!min;render()}
+});
+render();
 </script>
 </body>
 </html>
