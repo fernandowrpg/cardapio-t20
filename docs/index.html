@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardápio de Arton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@600&family=EB+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f3e6c8;--paper2:#e9d6ab;--ink:#2b1d10;--muted:#6b5136;--accent:#8a1c1c;--gold:#a07a2c;--line:#b89a63;--bg:#3a2617}
+@media (prefers-color-scheme:dark){:root{--paper:#2a1f15;--paper2:#231a11;--ink:#f0e2c2;--muted:#c2a77e;--accent:#e0705a;--gold:#d4a84f;--line:#6e5634;--bg:#120c07}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.45 "EB Garamond",Georgia,serif}
+.menu{max-width:980px;margin:32px auto;padding:48px 56px;background:radial-gradient(ellipse at center,var(--paper) 60%,var(--paper2));border:2px solid var(--gold);outline:6px double var(--line);outline-offset:-14px;box-shadow:0 10px 40px #0008}
+header{text-align:center;margin-bottom:28px}
+h1{font-family:"Cinzel Decorative",serif;font-size:clamp(32px,6vw,56px);margin:0;color:var(--accent);letter-spacing:1px}
+.sub{font-style:italic;color:var(--muted);margin:6px 0 0}
+.orn{color:var(--gold);font-size:22px;letter-spacing:8px;margin:10px 0}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+nav a{font-family:Cinzel,serif;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:4px 10px;border-radius:2px}
+nav a:hover{background:var(--accent);color:var(--paper)}
+.search{display:block;margin:14px auto 0;width:min(100%,360px);padding:8px 12px;font:inherit;background:transparent;border:1px solid var(--line);color:var(--ink)}
+section{margin-top:40px}
+h2{font-family:Cinzel,serif;text-align:center;color:var(--accent);font-size:26px;margin:0 0 4px;display:flex;align-items:center;gap:14px}
+h2::before,h2::after{content:"";flex:1;border-top:1px solid var(--line)}
+.note{text-align:center;font-style:italic;color:var(--muted);font-size:16px;margin:0 auto 18px;max-width:640px}
+.items{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px}
+.item h3{margin:0;font-size:19px;font-weight:600;display:flex;align-items:baseline;gap:6px}
+.item h3 .dots{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px)}
+.price{font-family:Cinzel,serif;color:var(--gold);white-space:nowrap}
+.item p{margin:2px 0 0;font-size:16px}
+.tag{font-family:Cinzel,serif;font-size:11px;color:var(--accent);border:1px solid var(--accent);padding:0 5px;margin-left:4px;white-space:nowrap}
+.src{font-size:13px;color:var(--muted);font-style:italic}
+footer{text-align:center;margin-top:44px;font-size:14px;color:var(--muted);font-style:italic}
+.hide{display:none}
+@media (max-width:700px){.menu{margin:0;padding:32px 16px;outline-offset:-8px}.items{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="menu">
+<header>
+<div class="orn">❦ ❦ ❦</div>
+<h1>Taverna de Arton</h1>
+<p class="sub">Cardápio completo de pratos e bebidas de Tormenta20</p>
+<nav id="nav"></nav>
+<input class="search" id="q" type="search" placeholder="Procurar prato, deus ou efeito…">
+</header>
+<div id="menu"></div>
+<footer>
+<p>Um prato especial deve ser consumido ao ser comprado ou fabricado; o bônus dura um dia e só vale um bônus de alimentação por dia. Fabricar: 1 hora, Ofício (cozinheiro) CD 15. Bebidas: Ofício (cozinheiro) CD 20, acumulam com alimentação.</p>
+<p>Fontes: Tormenta20 — Jogo do Ano (JdA), Deuses de Arton (DdA), Heróis de Arton (HdA). Tormenta20 © Jambô Editora. Página de fã, sem fins lucrativos.</p>
+</footer>
+</main>
+<script>
+const MENU=[
+{id:"classicos",t:"Clássicos da Estalagem",n:"Os pratos de todo dia, servidos em qualquer taverna do Reinado.",src:"JdA p. 162",i:[
+["Batata Valkariana","T$ 2","Tiras de batata fritas em óleo fervente. Gordurosas, mas animadoras.","+1d6 em um teste à sua escolha até o fim do dia."],
+["Gorad Quente","T$ 18","Gorad e leite, servidos quentes.","+2 PM temporários."],
+["Macarrão de Yuvalin","T$ 6","Macarrão, bacon e creme de leite, receita reforçada dos mineiros de Zakharov.","+5 PV temporários."],
+["Prato do Aventureiro","T$ 1","Cozido de galinha com legumes, simples e nutritivo.","Na próxima noite de sono, +1 PV recuperado por nível."],
+["Sopa de Peixe","T$ 1","Cozido de peixe com verduras; humilde, mas relaxante.","Na próxima noite de sono, +1 PM recuperado por nível."],
+["Refeição Comum","T$ 0,3","Pão, queijo, cozido de carne ou galinha e uma caneca de cidra, vinho ou cerveja.","Sem bônus."],
+["Ração de Viagem","T$ 0,5 / dia","Carne defumada, frutas secas, pão, queijo e biscoitos. Estraga em 24h se molhar.","Alimenta uma pessoa por um dia."]]},
+{id:"especiais",t:"Especialidades da Casa",n:"Receitas trazidas de terras distantes.",src:"HdA p. 236",i:[
+["Baga Celeste Cozida","T$ 15","Bagas das encostas invertidas de Vectora, com qualidades de flutuação.","Dano de queda sofrido reduzido em −1d6."],
+["Cozido de Pimenta","T$ 10","Arranca lágrimas do comensal mais durão.","+1 em Fortitude (cumulativo com outros itens)."],
+["Manjar de Sombras","T$ 20","Ingredientes cultivados perto de cemitérios.","Ignora os próximos 10 pontos de dano de trevas."]]},
+{id:"divinos",t:"Banquete dos Deuses",n:"Receitas sagradas: só podem ser preparadas por devotos do deus indicado.",src:"DdA p. 52–54",i:[
+["Abraço da Noite","T$ 3","Doce gelado e aveludado criado por clérigos anões.","Usa Carícia Sombria uma vez (ou causa 4d6 se já tiver). Mortos-vivos também se beneficiam.","Tenebra"],
+["Assado de Entranhas","T$ 2","Aparência duvidosa, instintos primais. Pode ser feito com Sobrevivência.","+1 em rolagens de dano corpo a corpo por uma cena.","Megalokk"],
+["Bênção dos Mares","T$ 4","Festival de ostras enviado pelo Deus dos Mares.","Deslocamento de natação por uma cena (ou +3m).","Oceano"],
+["Bolinho de Jade","T$ 4","Bolinho de ervas simples, direto e verdadeiro.","Usa Kiai Divino uma vez (ou sem custo de PM).","Lin-Wu"],
+["Bombas de Saber","T$ 4","Doce assado recheado com creme, para estudar noite adentro.","Uma vez, trata-se como treinado em uma perícia num teste.","Tanna-Toh"],
+["Caldo de Lena","T$ 3","Sobremesa de milho que celebra a fertilidade.","+2 PV ao receber cura mágica de luz.","Lena"],
+["Coragem de Sangue","T$ 4","Açúcar, especiarias e vinho, servidos em chamas.","Uma vez, um ataque extra ao agredir.","Arsenal"],
+["Deleite Mágico","T$ 18","Folhado místico.","Lança uma magia de 1º círculo uma vez por 2 PM (Sab).","Wynna"],
+["Frescor de Nimb","T$ 1","Indescritível, até para paladares refinados.","Recebe o benefício do prato de um deus aleatório.","Nimb"],
+["Joia do Deserto","T$ 5","Doce de tâmaras.","Arma de corte em chamas: +1d6 fogo (+2d6 vs mortos-vivos).","Azgher"],
+["Justos de Khalmyr","T$ 2","Biscoitinho feito para chegar a todos.","Uma vez, escolhe 10 em um teste de perícia.","Khalmyr"],
+["Justos Virtuosos","T$ 6","Imitação do biscoito de Khalmyr, com recheio azedo.","Uma vez, é afetado pela habilidade de um inimigo como se fosse aliado dele.","Sszzaas"],
+["Manjar da Paz","T$ 7","Delícia compartilhada com alegria.","Uma vez, uma criatura em alcance curto rola dois dados no ataque e usa o pior.","Marah"],
+["Ouro de Dragão","T$ 6","Creme doce reservado aos grandes sacerdotes.","+1 em testes de ataque por uma cena.","Kallyadranoch"],
+["Ovos de Raposa","T$ 3","Ovos recheados de sabor sempre inesperado.","Uma vez, rola de novo Enganação ou Ladinagem.","Hyninn"],
+["Pão de Thwor","T$ 1","Símbolo da tenacidade duyshidakk.","Uma vez, rola de novo Fortitude ou perícia de Força.","Thwor"],
+["Presente da Terra","T$ 3","Granola dos ermos; pode ser feita com Sobrevivência.","Uma vez, rola de novo Adestramento ou Sobrevivência.","Allihanna"],
+["Renascer Gentil","T$ 30","Pastilha refrescante e ardida, carregada de esperança.","Na primeira vez que cair a 0 PV ou menos, fica com 1 PV.","Thyatis"],
+["Suflê Rubro","T$ 3","Vislumbre do raciocínio alienígena dos lefeu.","No início de cenas de ação, 1d6: ímpar fica fascinado; par recebe +5 em um teste.","Aharadak"],
+["Tesouro de Valkaria","T$ 2","Grãos, carnes simples e temperos fortes de beira de estrada.","Uma vez, +5 em resistência contra efeitos de movimento.","Valkaria"]]},
+{id:"bebidas",t:"Carta de Bebidas",n:"Alcoólicas pedem Fortitude (CD indicada; +5 por dose extra no dia). Beba com moderação!",src:"HdA p. 236–237",i:[
+["Baba de Troll","T$ 30","Leite, castanhas, nozes e mel. Sem álcool.","+1d4 em um teste à sua escolha."],
+["Cerveja Deheoni","T$ 15","A mais comum das tavernas do Reinado.","+1 em testes de resistência.","CD 15"],
+["Grogue Negro","T$ 15","Rum com especiarias dos piratas do Mar Negro.","Audácia fornece +1 a mais.","CD 15"],
+["Sidra Ahleniense","T$ 45","Doce e soltadora de línguas.","+2 em perícias de Carisma.","CD 15"],
+["Vinho Pruss","T$ 60","O favorito do antigo Rei-Imperador Thormy.","+3 PM temporários.","CD 15"],
+["Barba Queimada","T$ 45","Cerveja anã forte e amarga.","Redução de dano 2.","CD 20"],
+["Grogue Rubro","T$ 45","Variação picante e avermelhada do grogue negro.","Pode usar Audácia em testes de ataque.","CD 20"],
+["Hidromel Uivante","T$ 21","Das montanhas geladas; aquece e incita.","+2 em rolagens de dano corpo a corpo.","CD 20"],
+["Vinho Élfico","T$ 90","Sabor complexo que aguça a mente.","+1 na CD das suas habilidades.","CD 20"],
+["Licor Feérico","T$ 450","Enevoado e adocicado, dizem que vem da Pondsmânia.","−1 PM no custo de uma habilidade escolhida.","CD 25"],
+["Dilínio","T$ 600","Destilado raro de Mortenstenn; receita perdida.","+1 no limite de gasto de PM. Não pode ser fabricado.","CD 20"]]},
+{id:"ingredientes",t:"Ingredientes Monstruosos",n:"Para mestres cozinheiros: adicionados a um prato especial, somam efeitos (cumulativos). Encontrar: 1 dia, Ofício (cozinheiro) CD 20.",src:"HdA p. 189",i:[
+["Carne Monstruosa","—","A carne de qualquer monstro.","+5 PV temporários por poder da distinção."],
+["Ervas Aromáticas","—","Calmantes, ajudam no foco.","+1d4 em Misticismo, Ofício, Percepção ou Vontade (aumenta com a distinção)."],
+["Especiarias Picantes","—","De planícies e cidades; fazem bárbaros chorar.","+1d4 em Acrobacia, Atletismo, Iniciativa ou Reflexos (aumenta com a distinção)."],
+["Núcleo de Temperatura","—","Minerais de frio ou calor extremos.","Bônus numéricos e em dados do prato +1."],
+["Raízes Curativas","—","De pântanos e subterrâneos.","+1d4 em um teste de resistência (aumenta com a distinção)."],
+["Sal Azul","—","De montanhas e águas; armazena energia mística.","+1 PM temporário (+1 por outro poder da distinção)."]]}
+];
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+document.getElementById("nav").innerHTML=MENU.map(s=>`<a href="#${s.id}">${s.t}</a>`).join("");
+document.getElementById("menu").innerHTML=MENU.map(s=>`<section id="${s.id}"><h2>${s.t}</h2><p class="note">${s.n} <span class="src">(${s.src})</span></p><div class="items">${s.i.map(([n,p,d,e,tag])=>`<div class="item"><h3>${esc(n)}${tag?`<span class="tag">${tag}</span>`:""}<span class="dots"></span><span class="price">${p}</span></h3><p><em>${esc(d)}</em> ${esc(e)}</p></div>`).join("")}</div></section>`).join("");
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+document.getElementById("q").addEventListener("input",e=>{const q=norm(e.target.value);document.querySelectorAll("section").forEach(sec=>{let any=0;sec.querySelectorAll(".item").forEach(it=>{const m=norm(it.textContent).includes(q);it.classList.toggle("hide",!m);any|=m});sec.classList.toggle("hide",!any)})});
+</script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+[
+  {
+    "categoria": "Clássicos da Estalagem",
+    "fonte": "JdA p. 162",
+    "nota": "Os pratos de todo dia, servidos em qualquer taverna do Reinado.",
+    "itens": [
+      {
+        "nome": "Batata Valkariana",
+        "preco": "T$ 2",
+        "descricao": "Tiras de batata fritas em óleo fervente. Gordurosas, mas animadoras.",
+        "efeito": "+1d6 em um teste à sua escolha até o fim do dia."
+      },
+      {
+        "nome": "Gorad Quente",
+        "preco": "T$ 18",
+        "descricao": "Gorad e leite, servidos quentes.",
+        "efeito": "+2 PM temporários."
+      },
+      {
+        "nome": "Macarrão de Yuvalin",
+        "preco": "T$ 6",
+        "descricao": "Macarrão, bacon e creme de leite, receita reforçada dos mineiros de Zakharov.",
+        "efeito": "+5 PV temporários."
+      },
+      {
+        "nome": "Prato do Aventureiro",
+        "preco": "T$ 1",
+        "descricao": "Cozido de galinha com legumes, simples e nutritivo.",
+        "efeito": "Na próxima noite de sono, +1 PV recuperado por nível."
+      },
+      {
+        "nome": "Sopa de Peixe",
+        "preco": "T$ 1",
+        "descricao": "Cozido de peixe com verduras; humilde, mas relaxante.",
+        "efeito": "Na próxima noite de sono, +1 PM recuperado por nível."
+      },
+      {
+        "nome": "Refeição Comum",
+        "preco": "T$ 0,3",
+        "descricao": "Pão, queijo, cozido de carne ou galinha e uma caneca de cidra, vinho ou cerveja.",
+        "efeito": "Sem bônus."
+      },
+      {
+        "nome": "Ração de Viagem",
+        "preco": "T$ 0,5 / dia",
+        "descricao": "Carne defumada, frutas secas, pão, queijo e biscoitos. Estraga em 24h se molhar.",
+        "efeito": "Alimenta uma pessoa por um dia."
+      }
+    ]
+  },
+  {
+    "categoria": "Especialidades da Casa",
+    "fonte": "HdA p. 236",
+    "nota": "Receitas trazidas de terras distantes.",
+    "itens": [
+      {
+        "nome": "Baga Celeste Cozida",
+        "preco": "T$ 15",
+        "descricao": "Bagas das encostas invertidas de Vectora, com qualidades de flutuação.",
+        "efeito": "Dano de queda sofrido reduzido em −1d6."
+      },
+      {
+        "nome": "Cozido de Pimenta",
+        "preco": "T$ 10",
+        "descricao": "Arranca lágrimas do comensal mais durão.",
+        "efeito": "+1 em Fortitude (cumulativo com outros itens)."
+      },
+      {
+        "nome": "Manjar de Sombras",
+        "preco": "T$ 20",
+        "descricao": "Ingredientes cultivados perto de cemitérios.",
+        "efeito": "Ignora os próximos 10 pontos de dano de trevas."
+      }
+    ]
+  },
+  {
+    "categoria": "Banquete dos Deuses",
+    "fonte": "DdA p. 52–54",
+    "nota": "Receitas sagradas: só podem ser preparadas por devotos do deus indicado.",
+    "itens": [
+      {
+        "nome": "Abraço da Noite",
+        "preco": "T$ 3",
+        "descricao": "Doce gelado e aveludado criado por clérigos anões.",
+        "efeito": "Usa Carícia Sombria uma vez (ou causa 4d6 se já tiver). Mortos-vivos também se beneficiam.",
+        "deus": "Tenebra"
+      },
+      {
+        "nome": "Assado de Entranhas",
+        "preco": "T$ 2",
+        "descricao": "Aparência duvidosa, instintos primais. Pode ser feito com Sobrevivência.",
+        "efeito": "+1 em rolagens de dano corpo a corpo por uma cena.",
+        "deus": "Megalokk"
+      },
+      {
+        "nome": "Bênção dos Mares",
+        "preco": "T$ 4",
+        "descricao": "Festival de ostras enviado pelo Deus dos Mares.",
+        "efeito": "Deslocamento de natação por uma cena (ou +3m).",
+        "deus": "Oceano"
+      },
+      {
+        "nome": "Bolinho de Jade",
+        "preco": "T$ 4",
+        "descricao": "Bolinho de ervas simples, direto e verdadeiro.",
+        "efeito": "Usa Kiai Divino uma vez (ou sem custo de PM).",
+        "deus": "Lin-Wu"
+      },
+      {
+        "nome": "Bombas de Saber",
+        "preco": "T$ 4",
+        "descricao": "Doce assado recheado com creme, para estudar noite adentro.",
+        "efeito": "Uma vez, trata-se como treinado em uma perícia num teste.",
+        "deus": "Tanna-Toh"
+      },
+      {
+        "nome": "Caldo de Lena",
+        "preco": "T$ 3",
+        "descricao": "Sobremesa de milho que celebra a fertilidade.",
+        "efeito": "+2 PV ao receber cura mágica de luz.",
+        "deus": "Lena"
+      },
+      {
+        "nome": "Coragem de Sangue",
+        "preco": "T$ 4",
+        "descricao": "Açúcar, especiarias e vinho, servidos em chamas.",
+        "efeito": "Uma vez, um ataque extra ao agredir.",
+        "deus": "Arsenal"
+      },
+      {
+        "nome": "Deleite Mágico",
+        "preco": "T$ 18",
+        "descricao": "Folhado místico.",
+        "efeito": "Lança uma magia de 1º círculo uma vez por 2 PM (Sab).",
+        "deus": "Wynna"
+      },
+      {
+        "nome": "Frescor de Nimb",
+        "preco": "T$ 1",
+        "descricao": "Indescritível, até para paladares refinados.",
+        "efeito": "Recebe o benefício do prato de um deus aleatório.",
+        "deus": "Nimb"
+      },
+      {
+        "nome": "Joia do Deserto",
+        "preco": "T$ 5",
+        "descricao": "Doce de tâmaras.",
+        "efeito": "Arma de corte em chamas: +1d6 fogo (+2d6 vs mortos-vivos).",
+        "deus": "Azgher"
+      },
+      {
+        "nome": "Justos de Khalmyr",
+        "preco": "T$ 2",
+        "descricao": "Biscoitinho feito para chegar a todos.",
+        "efeito": "Uma vez, escolhe 10 em um teste de perícia.",
+        "deus": "Khalmyr"
+      },
+      {
+        "nome": "Justos Virtuosos",
+        "preco": "T$ 6",
+        "descricao": "Imitação do biscoito de Khalmyr, com recheio azedo.",
+        "efeito": "Uma vez, é afetado pela habilidade de um inimigo como se fosse aliado dele.",
+        "deus": "Sszzaas"
+      },
+      {
+        "nome": "Manjar da Paz",
+        "preco": "T$ 7",
+        "descricao": "Delícia compartilhada com alegria.",
+        "efeito": "Uma vez, uma criatura em alcance curto rola dois dados no ataque e usa o pior.",
+        "deus": "Marah"
+      },
+      {
+        "nome": "Ouro de Dragão",
+        "preco": "T$ 6",
+        "descricao": "Creme doce reservado aos grandes sacerdotes.",
+        "efeito": "+1 em testes de ataque por uma cena.",
+        "deus": "Kallyadranoch"
+      },
+      {
+        "nome": "Ovos de Raposa",
+        "preco": "T$ 3",
+        "descricao": "Ovos recheados de sabor sempre inesperado.",
+        "efeito": "Uma vez, rola de novo Enganação ou Ladinagem.",
+        "deus": "Hyninn"
+      },
+      {
+        "nome": "Pão de Thwor",
+        "preco": "T$ 1",
+        "descricao": "Símbolo da tenacidade duyshidakk.",
+        "efeito": "Uma vez, rola de novo Fortitude ou perícia de Força.",
+        "deus": "Thwor"
+      },
+      {
+        "nome": "Presente da Terra",
+        "preco": "T$ 3",
+        "descricao": "Granola dos ermos; pode ser feita com Sobrevivência.",
+        "efeito": "Uma vez, rola de novo Adestramento ou Sobrevivência.",
+        "deus": "Allihanna"
+      },
+      {
+        "nome": "Renascer Gentil",
+        "preco": "T$ 30",
+        "descricao": "Pastilha refrescante e ardida, carregada de esperança.",
+        "efeito": "Na primeira vez que cair a 0 PV ou menos, fica com 1 PV.",
+        "deus": "Thyatis"
+      },
+      {
+        "nome": "Suflê Rubro",
+        "preco": "T$ 3",
+        "descricao": "Vislumbre do raciocínio alienígena dos lefeu.",
+        "efeito": "No início de cenas de ação, 1d6: ímpar fica fascinado; par recebe +5 em um teste.",
+        "deus": "Aharadak"
+      },
+      {
+        "nome": "Tesouro de Valkaria",
+        "preco": "T$ 2",
+        "descricao": "Grãos, carnes simples e temperos fortes de beira de estrada.",
+        "efeito": "Uma vez, +5 em resistência contra efeitos de movimento.",
+        "deus": "Valkaria"
+      }
+    ]
+  },
+  {
+    "categoria": "Carta de Bebidas",
+    "fonte": "HdA p. 236–237",
+    "nota": "Alcoólicas pedem Fortitude (CD indicada; +5 por dose extra no dia). Beba com moderação!",
+    "itens": [
+      {
+        "nome": "Baba de Troll",
+        "preco": "T$ 30",
+        "descricao": "Leite, castanhas, nozes e mel. Sem álcool.",
+        "efeito": "+1d4 em um teste à sua escolha."
+      },
+      {
+        "nome": "Cerveja Deheoni",
+        "preco": "T$ 15",
+        "descricao": "A mais comum das tavernas do Reinado.",
+        "efeito": "+1 em testes de resistência.",
+        "cd_fortitude": 15
+      },
+      {
+        "nome": "Grogue Negro",
+        "preco": "T$ 15",
+        "descricao": "Rum com especiarias dos piratas do Mar Negro.",
+        "efeito": "Audácia fornece +1 a mais.",
+        "cd_fortitude": 15
+      },
+      {
+        "nome": "Sidra Ahleniense",
+        "preco": "T$ 45",
+        "descricao": "Doce e soltadora de línguas.",
+        "efeito": "+2 em perícias de Carisma.",
+        "cd_fortitude": 15
+      },
+      {
+        "nome": "Vinho Pruss",
+        "preco": "T$ 60",
+        "descricao": "O favorito do antigo Rei-Imperador Thormy.",
+        "efeito": "+3 PM temporários.",
+        "cd_fortitude": 15
+      },
+      {
+        "nome": "Barba Queimada",
+        "preco": "T$ 45",
+        "descricao": "Cerveja anã forte e amarga.",
+        "efeito": "Redução de dano 2.",
+        "cd_fortitude": 20
+      },
+      {
+        "nome": "Grogue Rubro",
+        "preco": "T$ 45",
+        "descricao": "Variação picante e avermelhada do grogue negro.",
+        "efeito": "Pode usar Audácia em testes de ataque.",
+        "cd_fortitude": 20
+      },
+      {
+        "nome": "Hidromel Uivante",
+        "preco": "T$ 21",
+        "descricao": "Das montanhas geladas; aquece e incita.",
+        "efeito": "+2 em rolagens de dano corpo a corpo.",
+        "cd_fortitude": 20
+      },
+      {
+        "nome": "Vinho Élfico",
+        "preco": "T$ 90",
+        "descricao": "Sabor complexo que aguça a mente.",
+        "efeito": "+1 na CD das suas habilidades.",
+        "cd_fortitude": 20
+      },
+      {
+        "nome": "Licor Feérico",
+        "preco": "T$ 450",
+        "descricao": "Enevoado e adocicado, dizem que vem da Pondsmânia.",
+        "efeito": "−1 PM no custo de uma habilidade escolhida.",
+        "cd_fortitude": 25
+      },
+      {
+        "nome": "Dilínio",
+        "preco": "T$ 600",
+        "descricao": "Destilado raro de Mortenstenn; receita perdida.",
+        "efeito": "+1 no limite de gasto de PM. Não pode ser fabricado.",
+        "cd_fortitude": 20
+      }
+    ]
+  },
+  {
+    "categoria": "Ingredientes Monstruosos",
+    "fonte": "HdA p. 189",
+    "nota": "Para mestres cozinheiros: adicionados a um prato especial, somam efeitos (cumulativos). Encontrar: 1 dia, Ofício (cozinheiro) CD 20.",
+    "itens": [
+      {
+        "nome": "Carne Monstruosa",
+        "preco": "—",
+        "descricao": "A carne de qualquer monstro.",
+        "efeito": "+5 PV temporários por poder da distinção."
+      },
+      {
+        "nome": "Ervas Aromáticas",
+        "preco": "—",
+        "descricao": "Calmantes, ajudam no foco.",
+        "efeito": "+1d4 em Misticismo, Ofício, Percepção ou Vontade (aumenta com a distinção)."
+      },
+      {
+        "nome": "Especiarias Picantes",
+        "preco": "—",
+        "descricao": "De planícies e cidades; fazem bárbaros chorar.",
+        "efeito": "+1d4 em Acrobacia, Atletismo, Iniciativa ou Reflexos (aumenta com a distinção)."
+      },
+      {
+        "nome": "Núcleo de Temperatura",
+        "preco": "—",
+        "descricao": "Minerais de frio ou calor extremos.",
+        "efeito": "Bônus numéricos e em dados do prato +1."
+      },
+      {
+        "nome": "Raízes Curativas",
+        "preco": "—",
+        "descricao": "De pântanos e subterrâneos.",
+        "efeito": "+1d4 em um teste de resistência (aumenta com a distinção)."
+      },
+      {
+        "nome": "Sal Azul",
+        "preco": "—",
+        "descricao": "De montanhas e águas; armazena energia mística.",
+        "efeito": "+1 PM temporário (+1 por outro poder da distinção)."
+      }
+    ]
+  }
+]
